@@ -228,6 +228,12 @@ site is, then grouped links (catalogue, institutional, optional/sitemap). Verify
 every claim in it against what the site actually says, and do not list a URL that
 is not yet a real page.
 
+**Never let a machine-readable copy be indexed as a page.** Serve `llms.txt`,
+`llms-full.txt`, Markdown twins and JSON exports with `X-Robots-Tag: noindex`, and
+give each twin a `Link: <page>; rel="canonical"` header. Agents still fetch them.
+Indexed, they rank for address-harvesting queries (`"@icloud.com" filetype:txt`)
+and drown the real query report. See `seo-technical-audit`, defect catalogue §18.
+
 Skip content-licensing manifests unless there is genuinely valuable original
 content to license.
 

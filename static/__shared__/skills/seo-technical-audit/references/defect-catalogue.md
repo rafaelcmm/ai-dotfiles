@@ -1,7 +1,7 @@
 # Technical SEO defect catalogue
 
-Every defect below was found live, simultaneously, on one technically well-built
-site. They are listed because each is **invisible in code review**, cheap to fix,
+Defects 1–17 were found live, simultaneously, on one technically well-built site;
+later entries come from other audits. They are listed because each is **invisible in code review**, cheap to fix,
 and expensive to leave. For each: the symptom, the cause, why it matters, and the
 instrument that proves it fixed.
 
@@ -24,6 +24,7 @@ instrument that proves it fixed.
 - [15. Mobile tap targets and contrast](#15-mobile-tap-targets-and-contrast)
 - [16. Redirect chains and stray routes](#16-redirect-chains-and-stray-routes)
 - [17. Faster indexing — what to use and what to avoid](#17-faster-indexing-what-to-use-and-what-to-avoid)
+- [18. Machine-readable copies indexed as pages](#18-machine-readable-copies-indexed-as-pages)
 
 ---
 
@@ -432,3 +433,32 @@ voice navigation.
   normal content pages. It is officially limited to specific content types, and
   using it for product pages is well-known bad advice. Rely on a sitemap with
   accurate `lastmod` instead.
+
+---
+
+## 18. Machine-readable copies indexed as pages
+
+- **Symptom.** Search Console's top queries are unrelated to the site and look like
+  address harvesting: `"@icloud.com" filetype:txt`, `"gmail.com" filetype:txt`. On a
+  personal CV site such queries took about 95% of all impressions, and none clicked.
+- **Cause.** Copies written for agents and answer engines (`/llms.txt`,
+  `/llms-full.txt`, Markdown twins of pages such as `index.md` or `resume.md`, a JSON
+  résumé) are served as plain files with no robots signal. Search engines index them
+  like pages, and any contact address inside them becomes searchable by file type. The
+  copies also compete with the HTML pages they duplicate.
+- **Why it matters.** Impressions and the query report fill with noise, the site's
+  real topics are buried, and the address is handed to scrapers through a query
+  that is trivial to run.
+- **Fix.** Serve every machine-readable copy with `X-Robots-Tag: noindex`. A
+  response header is the only option, because these files have no `<head>`. Do not
+  disallow them in `robots.txt`: a disallowed URL can still be indexed from links,
+  and a crawler that cannot fetch it never sees the `noindex`. Agents still fetch the
+  files, because `noindex` removes them from results and not from the web. A Markdown
+  twin also sends `Link: <html page>; rel="canonical"`. Keep the HTML pages
+  indexable. Ask Search Console's Removals tool to drop the already-indexed copies,
+  which takes effect within about a day and lasts about six months; after that, the
+  header keeps them out.
+- **Verify.** Add an end-to-end test that requests each copy and asserts the
+  `noindex` header, the canonical `Link` on a twin, and no `X-Robots-Tag` on the
+  HTML pages. Re-check the query report about four weeks later.
+
