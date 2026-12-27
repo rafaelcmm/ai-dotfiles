@@ -1,4 +1,4 @@
-"""Testes de quitacao_dividas: valores fechados, efeito cascata, alertas e erros de entrada."""
+"""Testes de quitacao_dividas: valores fechados, efeito cascata, teto de encargos, alertas e erros de entrada."""
 
 from __future__ import annotations
 
@@ -12,9 +12,9 @@ from pathlib import Path
 import quitacao_dividas as qd
 
 
-def _divida(nome: str, saldo: float, juros: float, minimo: float) -> qd.Divida:
-    """Cria uma dívida já validada para os testes de simulação."""
-    return qd.Divida(nome=nome, saldo=saldo, juros_mensal_pct=juros, parcela_minima=minimo)
+def _divida(nome: str, saldo: float, juros: float, minimo: float, teto: float | None = None) -> qd.Divida:
+    """Cria uma dívida já validada para os testes de simulação; ``teto`` é o teto de encargos."""
+    return qd.Divida(nome=nome, saldo=saldo, juros_mensal_pct=juros, parcela_minima=minimo, teto_encargos=teto)
 
 
 def _rodar(argv: list[str]) -> tuple[int, str, str]:
@@ -74,6 +74,44 @@ class TestSimulacao(unittest.TestCase):
         """Estratégia fora da lista gera ErroEntrada."""
         with self.assertRaises(qd.ErroEntrada):
             qd.simular([_divida("a", 1, 0, 1)], 1, "aleatoria", 1)
+
+
+class TestTetoEncargos(unittest.TestCase):
+    """Teto legal de juros e encargos do cartão (100% do valor original)."""
+
+    def test_cartao_com_teto_nao_passa_do_saldo_original(self) -> None:
+        """R$ 18.000 a 9% a.m. com mínimo de R$ 1.000: juros do cartão ficam em no máximo R$ 18.000."""
+        sem_teto = qd.simular([_divida("cartao", 18000, 9, 1000)], 1000, "avalanche", 600)
+        com_teto = qd.simular([_divida("cartao", 18000, 9, 1000, teto=18000)], 1000, "avalanche", 600)
+        self.assertGreater(sem_teto.total_juros, 18000)
+        self.assertLessEqual(com_teto.total_juros, 18000 + 1e-6)
+        self.assertTrue(com_teto.quitou)
+        self.assertEqual(com_teto.meses, 36)
+        self.assertEqual(len(com_teto.tetos_atingidos), 1)
+        self.assertEqual(com_teto.tetos_atingidos[0]["nome"], "cartao")
+
+    def test_teto_zero_cobra_nenhum_juro(self) -> None:
+        """Teto já esgotado (0) transforma a dívida em saldo sem juros."""
+        resultado = qd.simular([_divida("cartao", 1000, 9, 100, teto=0)], 100, "avalanche", 600)
+        self.assertAlmostEqual(resultado.total_juros, 0.0)
+        self.assertEqual(resultado.meses, 10)
+
+    def test_teto_folgado_nao_muda_resultado(self) -> None:
+        """Teto maior que os juros totais não altera a simulação e não é reportado como atingido."""
+        base = qd.simular([_divida("a", 1000, 1, 100)], 100, "avalanche", 600)
+        folgado = qd.simular([_divida("a", 1000, 1, 100, teto=10_000)], 100, "avalanche", 600)
+        self.assertAlmostEqual(base.total_juros, folgado.total_juros)
+        self.assertEqual(folgado.tetos_atingidos, [])
+
+    def test_validacao_do_teto(self) -> None:
+        """Teto ausente ou null vira None; negativo ou texto é rejeitado."""
+        item = {"nome": "a", "saldo": 1, "juros_mensal_pct": 1, "parcela_minima": 1}
+        self.assertIsNone(qd.validar_dividas([item])[0].teto_encargos)
+        self.assertIsNone(qd.validar_dividas([{**item, "teto_encargos": None}])[0].teto_encargos)
+        self.assertEqual(qd.validar_dividas([{**item, "teto_encargos": 500}])[0].teto_encargos, 500.0)
+        for invalido in (-1, "100"):
+            with self.assertRaises(qd.ErroEntrada):
+                qd.validar_dividas([{**item, "teto_encargos": invalido}])
 
 
 class TestAlertas(unittest.TestCase):
@@ -154,6 +192,17 @@ class TestCli(unittest.TestCase):
         dados = json.loads(saida)
         self.assertEqual(len(dados["estrategias"]), 2)
         self.assertIn("comparacao", dados)
+
+    def test_texto_mostra_teto_atingido(self) -> None:
+        """Dívida com teto esgotado aparece na saída texto com o mês do teto."""
+        self.arquivo.write_text(
+            json.dumps([{"nome": "cartão", "saldo": 18000, "juros_mensal_pct": 9, "parcela_minima": 1000,
+                         "teto_encargos": 18000}]),
+            encoding="utf-8",
+        )
+        codigo, saida, _ = _rodar([str(self.arquivo), "--orcamento", "1000", "--estrategia", "avalanche"])
+        self.assertEqual(codigo, 0)
+        self.assertIn("teto legal de encargos atingido no mês", saida)
 
     def test_texto(self) -> None:
         """Saída texto mostra meses e juros em reais."""

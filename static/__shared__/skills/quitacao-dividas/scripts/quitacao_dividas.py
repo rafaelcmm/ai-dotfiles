@@ -11,7 +11,8 @@ Uso:
     python3 quitacao_dividas.py dividas.json --orcamento 2500 --json
 
 O arquivo de entrada é uma lista JSON de objetos
-``{"nome", "saldo", "juros_mensal_pct", "parcela_minima"}``.
+``{"nome", "saldo", "juros_mensal_pct", "parcela_minima"}`` com o campo opcional
+``teto_encargos`` (juros que ainda podem ser cobrados, em reais; use no cartão).
 
 Saída: código 0 em sucesso; 2 para entrada inválida (mensagem em stderr).
 """
@@ -21,51 +22,13 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import dataclass, field
 from pathlib import Path
 
-# validar_dividas é reexportado para que testes e chamadores usem um só módulo.
+# Modelo e motor são reexportados para que testes e chamadores usem um só módulo.
 from dividas import SALDO_MAXIMO, Divida, ErroEntrada, carregar_dividas, ler_numero, validar_dividas  # noqa: F401
+from simulacao_dividas import EPSILON, ESTRATEGIAS, ResultadoEstrategia, comparar, simular  # noqa: F401
 
-# Resíduo de ponto flutuante abaixo deste valor conta como saldo zerado.
-EPSILON = 1e-6
 MAX_MESES_LIMITE = 1200
-ESTRATEGIAS = ("avalanche", "bola-de-neve")
-
-
-@dataclass(slots=True)
-class _EstadoDivida:
-    """Saldo corrente de uma dívida durante a simulação; mutável por design."""
-
-    nome: str
-    saldo: float
-    taxa: float
-    minimo: float
-    ordem_entrada: int
-    mes_quitacao: int | None = None
-
-
-@dataclass(slots=True)
-class ResultadoEstrategia:
-    """Resultado de uma simulação completa para uma estratégia.
-
-    Attributes:
-        estrategia: ``"avalanche"`` ou ``"bola-de-neve"``.
-        quitou: Verdadeiro quando todas as dívidas zeraram dentro de ``max_meses``.
-        meses: Meses até a última quitação; ``None`` quando ``quitou`` é falso.
-        total_juros: Juros acumulados no período simulado, em reais.
-        total_pago: Soma de todos os pagamentos feitos, em reais.
-        quitacoes: Ordem de quitação, como dicts ``{"nome", "mes"}``.
-        saldo_restante: Saldo somado ao fim da simulação; zero quando quitou.
-    """
-
-    estrategia: str
-    quitou: bool
-    meses: int | None
-    total_juros: float
-    total_pago: float
-    quitacoes: list[dict[str, object]] = field(default_factory=list)
-    saldo_restante: float = 0.0
 
 
 def alertas_iniciais(dividas: list[Divida], orcamento: float) -> list[str]:
@@ -88,102 +51,14 @@ def alertas_iniciais(dividas: list[Divida], orcamento: float) -> list[str]:
     for divida in dividas:
         juros_mes = divida.saldo * divida.juros_mensal_pct / 100
         if divida.parcela_minima <= juros_mes:
+            # Com teto, o crescimento para quando os encargos esgotam o teto; o alerta diz isso
+            # para que o leitor não projete o saldo crescendo indefinidamente.
+            ate_teto = " até o teto de encargos se esgotar" if divida.teto_encargos is not None else ""
             alertas.append(
                 f"{divida.nome}: mínimo ({_reais(divida.parcela_minima)}) não cobre os juros do mês "
-                f"({_reais(juros_mes)}); pagando só o mínimo o saldo não cai ou cresce"
+                f"({_reais(juros_mes)}); pagando só o mínimo o saldo não cai ou cresce{ate_teto}"
             )
     return alertas
-
-
-def _ordenar(ativas: list[_EstadoDivida], estrategia: str) -> list[_EstadoDivida]:
-    """Ordena dívidas ativas pela prioridade da estratégia; o primeiro item é o alvo."""
-    if estrategia == "avalanche":
-        return sorted(ativas, key=lambda e: (-e.taxa, e.saldo, e.ordem_entrada))
-    # Bola de neve reordena pelo saldo corrente, então uma dívida que cresce por
-    # amortização negativa pode perder prioridade ao longo da simulação.
-    return sorted(ativas, key=lambda e: (e.saldo, -e.taxa, e.ordem_entrada))
-
-
-def simular(dividas: list[Divida], orcamento: float, estrategia: str, max_meses: int) -> ResultadoEstrategia:
-    """Simula a quitação mês a mês para uma estratégia.
-
-    Ordem dentro de cada mês: juros sobre o saldo, mínimos na ordem de prioridade
-    e excedente para o alvo; o que sobrar de um alvo quitado passa ao seguinte.
-    Juros são cobrados antes do pagamento, como numa parcela postecipada, então
-    uma dívida única paga com a parcela Price quita exatamente no prazo Price.
-
-    Args:
-        dividas: Dívidas validadas; não são alteradas.
-        orcamento: Valor mensal total para dívidas, maior que zero.
-        estrategia: ``"avalanche"`` (maior juros primeiro) ou ``"bola-de-neve"``
-            (menor saldo primeiro).
-        max_meses: Limite de meses simulados.
-
-    Returns:
-        Resultado com ``quitou`` falso e ``meses`` nulo quando o limite é atingido.
-
-    Raises:
-        ErroEntrada: Estratégia desconhecida.
-    """
-    if estrategia not in ESTRATEGIAS:
-        raise ErroEntrada(f"estratégia desconhecida: {estrategia!r}")
-    estados = [
-        _EstadoDivida(d.nome, d.saldo, d.juros_mensal_pct / 100, d.parcela_minima, i)
-        for i, d in enumerate(dividas)
-    ]
-    resultado = ResultadoEstrategia(estrategia=estrategia, quitou=False, meses=None, total_juros=0.0, total_pago=0.0)
-    mes = 0
-    while mes < max_meses and any(e.mes_quitacao is None for e in estados):
-        mes += 1
-        ativas = [e for e in estados if e.mes_quitacao is None]
-        for estado in ativas:
-            juros = estado.saldo * estado.taxa
-            estado.saldo += juros
-            resultado.total_juros += juros
-        ordem = _ordenar(ativas, estrategia)
-        disponivel = orcamento
-        # Mínimos primeiro: com orçamento curto, quem fica sem mínimo é a dívida
-        # de menor prioridade, coerente com a estratégia escolhida.
-        for estado in ordem:
-            pagamento = min(estado.minimo, estado.saldo, disponivel)
-            estado.saldo -= pagamento
-            disponivel -= pagamento
-        for estado in ordem:
-            if disponivel <= EPSILON:
-                break
-            pagamento = min(estado.saldo, disponivel)
-            estado.saldo -= pagamento
-            disponivel -= pagamento
-        resultado.total_pago += orcamento - disponivel
-        for estado in ordem:
-            if estado.saldo <= EPSILON:
-                estado.saldo = 0.0
-                estado.mes_quitacao = mes
-                resultado.quitacoes.append({"nome": estado.nome, "mes": mes})
-    resultado.quitou = all(e.mes_quitacao is not None for e in estados)
-    resultado.meses = mes if resultado.quitou else None
-    resultado.saldo_restante = sum(e.saldo for e in estados)
-    return resultado
-
-
-def comparar(avalanche: ResultadoEstrategia, bola: ResultadoEstrategia) -> dict[str, object]:
-    """Resume a vantagem da avalanche sobre a bola de neve.
-
-    Args:
-        avalanche: Resultado da estratégia avalanche.
-        bola: Resultado da estratégia bola de neve, com as mesmas entradas.
-
-    Returns:
-        ``juros_economizados_avalanche`` (positivo quando a avalanche paga menos
-        juros) e ``meses_a_menos_avalanche`` (``None`` se alguma não quitou).
-    """
-    meses = None
-    if avalanche.meses is not None and bola.meses is not None:
-        meses = bola.meses - avalanche.meses
-    return {
-        "juros_economizados_avalanche": round(bola.total_juros - avalanche.total_juros, 2),
-        "meses_a_menos_avalanche": meses,
-    }
 
 
 def _reais(valor: float) -> str:
@@ -206,6 +81,7 @@ def _resultado_para_dict(resultado: ResultadoEstrategia, max_meses: int) -> dict
         "total_pago": round(resultado.total_pago, 2),
         "saldo_restante": round(resultado.saldo_restante, 2),
         "quitacoes": resultado.quitacoes,
+        "tetos_atingidos": resultado.tetos_atingidos,
         "alertas": alertas,
     }
 
@@ -226,6 +102,8 @@ def _texto(relatorio: dict[str, object]) -> str:
         linhas.append(f"Total pago: {_reais(item['total_pago'])}")
         for posicao, quitacao in enumerate(item["quitacoes"], start=1):
             linhas.append(f"  {posicao}. {quitacao['nome']} quitada no mês {quitacao['mes']}")
+        for teto in item["tetos_atingidos"]:
+            linhas.append(f"  {teto['nome']}: teto legal de encargos atingido no mês {teto['mes']}; sem juros depois")
     comparacao = relatorio.get("comparacao")
     if comparacao:
         linhas.append("")
@@ -241,7 +119,7 @@ def construir_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description="Compara avalanche e bola de neve na quitação de dívidas, simulando mês a mês.",
     )
-    parser.add_argument("arquivo", type=Path, help="JSON com lista de {nome, saldo, juros_mensal_pct, parcela_minima}")
+    parser.add_argument("arquivo", type=Path, help="JSON com lista de {nome, saldo, juros_mensal_pct, parcela_minima[, teto_encargos]}")
     parser.add_argument("--orcamento", type=float, required=True, help="valor mensal total destinado às dívidas (R$)")
     parser.add_argument(
         "--estrategia", choices=(*ESTRATEGIAS, "ambas"), default="ambas", help="estratégia a simular (padrão: ambas)"

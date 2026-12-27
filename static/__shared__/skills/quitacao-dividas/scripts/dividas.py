@@ -30,12 +30,18 @@ class Divida:
         saldo: Saldo devedor atual em reais, maior que zero.
         juros_mensal_pct: Juros efetivos ao mês em %, entre 0 e 50.
         parcela_minima: Pagamento mínimo mensal em reais, maior ou igual a zero.
+        teto_encargos: Juros que ainda podem ser cobrados, em reais, a partir do
+            saldo atual; ``None`` quando a dívida não tem teto. Para cartão
+            (rotativo e parcelamento de fatura), o teto legal é o valor original
+            da dívida menos os encargos já cobrados; a regra e a fonte estão em
+            ``regras-financeiras-vigentes-br/references/credito-e-dividas.md``.
     """
 
     nome: str
     saldo: float
     juros_mensal_pct: float
     parcela_minima: float
+    teto_encargos: float | None = None
 
 
 def ler_numero(valor: object, campo: str, minimo: float, maximo: float) -> float:
@@ -68,12 +74,14 @@ def validar_dividas(dados: object) -> list[Divida]:
     Args:
         dados: Valor decodificado do JSON; precisa ser uma lista não vazia de objetos.
 
+    O campo ``teto_encargos`` é opcional; ausente ou ``null`` significa sem teto.
+
     Returns:
         Dívidas validadas, preservando a ordem de entrada (critério de desempate).
 
     Raises:
         ErroEntrada: Lista vazia, campo ausente, nome repetido, saldo não positivo
-            ou taxa/valor fora da faixa aceita.
+            ou taxa/valor/teto fora da faixa aceita.
     """
     if not isinstance(dados, list) or not dados:
         raise ErroEntrada("o arquivo deve conter uma lista JSON não vazia de dívidas")
@@ -94,6 +102,8 @@ def validar_dividas(dados: object) -> list[Divida]:
         saldo = ler_numero(item["saldo"], f"{nome}.saldo", 0.0, SALDO_MAXIMO)
         if saldo <= 0:
             raise ErroEntrada(f"{nome}.saldo deve ser maior que zero")
+        teto_bruto = item.get("teto_encargos")
+        teto = None if teto_bruto is None else ler_numero(teto_bruto, f"{nome}.teto_encargos", 0.0, SALDO_MAXIMO)
         dividas.append(
             Divida(
                 nome=nome,
@@ -102,6 +112,7 @@ def validar_dividas(dados: object) -> list[Divida]:
                     item["juros_mensal_pct"], f"{nome}.juros_mensal_pct", 0.0, JUROS_MENSAL_MAXIMO_PCT
                 ),
                 parcela_minima=ler_numero(item["parcela_minima"], f"{nome}.parcela_minima", 0.0, SALDO_MAXIMO),
+                teto_encargos=teto,
             )
         )
     return dividas
