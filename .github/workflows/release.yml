@@ -121,7 +121,16 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          find dist -name '*.sha256' -type f -exec cat {} \; > dist/SHA256SUMS
+          # The Windows packaging step writes its .sha256 without a trailing newline,
+          # so each file gets one appended here; plain concatenation would glue two
+          # entries onto one line and break `sha256sum -c` and the self-updater lookup.
+          find dist -name '*.sha256' -type f -exec sh -c 'cat "$1"; echo' _ {} \; | sed '/^$/d' > dist/SHA256SUMS
+          expected=$(find dist -name '*.sha256' -type f | wc -l)
+          actual=$(wc -l < dist/SHA256SUMS)
+          if [ "$expected" -ne "$actual" ]; then
+            echo "SHA256SUMS has $actual lines for $expected checksum files" >&2
+            exit 1
+          fi
 
       - name: Create release
         uses: softprops/action-gh-release@v2
