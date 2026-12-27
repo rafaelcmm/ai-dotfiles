@@ -45,7 +45,7 @@ Lista das fontes por trás das citações da skill `fiis-fundos-imobiliarios`. O
 
 ## Curso Mestres do Capitalismo
 
-Aulas de Ramiro Gomes Ferreira (Clube do Valor) e hangouts com Bruno e Guilherme, 2018–2019. Descrito aqui como "o método segundo a fonte".
+Aulas de Ramiro Gomes Ferreira (Clube do Valor) e hangouts com Bruno e convidado, 2018–2019. Descrito aqui como "o método segundo a fonte".
 - [C:9.2] As 6 famílias de ativos do mercado financeiro
 - [C:9.4] Risco e diversificação (ficha de tolerância e capacidade de risco)
 - [C:9.6] Alocação de ativos na prática (planilha de backtest e modelo de documento de estratégia)

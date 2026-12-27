@@ -147,4 +147,8 @@ def carregar_dividas(caminho: Path) -> list[Divida]:
     except RecursionError as erro:
         # Pathologically nested arrays exhaust the decoder's recursion; report as bad input.
         raise ErroEntrada(f"JSON inválido em {caminho}: aninhamento profundo demais") from erro
+    except ValueError as erro:
+        # Python caps int parsing at 4300 digits and raises a plain ValueError, which is
+        # not a JSONDecodeError; it is still malformed input, not a crash.
+        raise ErroEntrada(f"JSON inválido em {caminho}: {erro}") from erro
     return validar_dividas(dados)

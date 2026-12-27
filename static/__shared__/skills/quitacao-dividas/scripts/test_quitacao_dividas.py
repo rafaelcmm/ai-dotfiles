@@ -185,6 +185,14 @@ class TestCli(unittest.TestCase):
         """Remove o diretório temporário."""
         self._dir.cleanup()
 
+    def test_json_patologico_vira_erro_de_entrada(self) -> None:
+        """Aninhamento profundo e inteiro gigante saem com código 2, sem traceback."""
+        for conteudo in ("[" * 100000, '[{"nome":"x","saldo":1' + "0" * 5000 + "}]"):
+            self.arquivo.write_text(conteudo, encoding="utf-8")
+            codigo, _, erro = _rodar([str(self.arquivo), "--orcamento", "100"])
+            self.assertEqual(codigo, 2)
+            self.assertIn("JSON inválido", erro)
+
     def test_json_ambas(self) -> None:
         """--json com ambas as estratégias inclui comparação."""
         codigo, saida, _ = _rodar([str(self.arquivo), "--orcamento", "1200", "--json"])

@@ -7,6 +7,7 @@ description: >-
   atualiza a skill regras-financeiras-vigentes-br com a data da verificação. Use quando um número
   estiver vencido ou contestado, quando sair lei, MP ou resolução nova, no início de cada ano
   fiscal, ou antes de uma decisão grande que dependa de regra tributária ou de crédito.
+tools: Read, Grep, Glob, Edit, Write, WebFetch, WebSearch
 model: inherit
 skills:
   - regras-financeiras-vigentes-br
