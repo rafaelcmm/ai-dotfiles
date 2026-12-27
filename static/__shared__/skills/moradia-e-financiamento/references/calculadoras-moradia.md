@@ -41,7 +41,8 @@ python3 scripts/alugar_vs_financiar.py tabela --valor-financiado 400000 \
 - Entradas: valor financiado (preço − entrada), CET ou taxa efetiva anual, prazo em meses,
   sistema, seguros MIP/DFI + taxa de administração mensais (do contrato ou da simulação).
 - Saída: taxa mensal equivalente, primeira e última parcela (com seguros), total de juros e
-  total pago; o CSV (`;` e vírgula decimal) traz mês, prestação, juros, amortização,
+  total pago; o CSV (`;` e vírgula decimal) só é gravado em arquivo novo (o script recusa
+  sobrescrever um existente) e traz mês, prestação, juros, amortização,
   seguros, total e saldo.
 - Leitura: compare a **primeira parcela** com 25% da renda líquida e some às outras prestações
   (alarme em 30%). Rode SAC e PRICE com os mesmos dados para mostrar a parcela inicial, a

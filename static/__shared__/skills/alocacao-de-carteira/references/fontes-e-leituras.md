@@ -128,7 +128,7 @@ Material de 2018-2019; números de mercado e tributação dessa época.
 - [C:Ramiro Responde 40] Módulo 9 — como comprar ações na prática
 - [C:9.7] Módulo 9 — viver de renda com carteira rentista (planilha de independência)
 - [C:Webinário] Bônus — webinário "como montar sua carteira de investimentos" (também citado como [C:Bônus 9])
-- [C:Hangout 03] a [C:Hangout 14] — sessões ao vivo de perguntas e respostas (Ramiro, Bruno; a 03 com Guilherme; a 14 com transcrição parcial)
+- [C:Hangout 03] a [C:Hangout 14] — sessões ao vivo de perguntas e respostas (Ramiro, Bruno; a 03 com convidado; a 14 com transcrição parcial)
 
 ## Leituras recomendadas pelo curso
 

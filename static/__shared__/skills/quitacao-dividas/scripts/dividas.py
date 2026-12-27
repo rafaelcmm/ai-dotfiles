@@ -63,7 +63,12 @@ def ler_numero(valor: object, campo: str, minimo: float, maximo: float) -> float
     """
     if isinstance(valor, bool) or not isinstance(valor, (int, float)):
         raise ErroEntrada(f"{campo} deve ser numérico (recebido: {valor!r})")
-    numero = float(valor)
+    try:
+        numero = float(valor)
+    except OverflowError as erro:
+        # JSON integers have no size limit; one too large for a float must surface as
+        # an input error, not a traceback.
+        raise ErroEntrada(f"{campo} deve estar entre {minimo:g} e {maximo:g} (recebido: número grande demais)") from erro
     if not math.isfinite(numero) or not minimo <= numero <= maximo:
         raise ErroEntrada(f"{campo} deve estar entre {minimo:g} e {maximo:g} (recebido: {valor!r})")
     return numero
@@ -139,4 +144,7 @@ def carregar_dividas(caminho: Path) -> list[Divida]:
         dados = json.loads(texto)
     except json.JSONDecodeError as erro:
         raise ErroEntrada(f"JSON inválido em {caminho}: {erro.msg} (linha {erro.lineno})") from erro
+    except RecursionError as erro:
+        # Pathologically nested arrays exhaust the decoder's recursion; report as bad input.
+        raise ErroEntrada(f"JSON inválido em {caminho}: aninhamento profundo demais") from erro
     return validar_dividas(dados)

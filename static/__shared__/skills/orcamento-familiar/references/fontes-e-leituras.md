@@ -164,7 +164,7 @@ Base regulatória: síntese de fatos regulatórios verificada em 2026-12-27; nú
 - [C:Bônus 9] Webinário: como montar sua carteira de investimentos
 - [C:Hangout 01] Hangout 01 (Ramiro, Nando e Bruno)
 - [C:Hangout 02] Hangout 02 (Ramiro e Bruno)
-- [C:Hangout 03] Perguntas e respostas (Bruno e Guilherme)
+- [C:Hangout 03] Perguntas e respostas (Bruno e convidado)
 - [C:Hangout 04] Hangout 04: perguntas e respostas (Ramiro)
 - [C:Hangout 05] Tira-dúvidas (Bruno)
 - [C:Hangout 06] Hangout 06: tira-dúvidas (Ramiro)

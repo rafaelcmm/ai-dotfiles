@@ -94,7 +94,7 @@ def executar_tabela(args: argparse.Namespace) -> tuple[dict[str, object], str]:
     }
     if args.csv:
         try:
-            with args.csv.open("w", encoding="utf-8", newline="") as arquivo:
+            with args.csv.open("x", encoding="utf-8", newline="") as arquivo:
                 escritor = csv.writer(arquivo, delimiter=";")
                 escritor.writerow(["mes", "prestacao", "juros", "amortizacao", "seguro_taxas", "total", "saldo"])
                 for p in parcelas:
@@ -221,7 +221,7 @@ def construir_parser() -> argparse.ArgumentParser:
     tabela.add_argument("--meses", type=int, required=True, help="prazo em meses")
     tabela.add_argument("--sistema", **sistema)
     tabela.add_argument("--seguro-taxas-mensal", type=float, default=0.0, help="seguros + taxas fixos por mês (R$)")
-    tabela.add_argument("--csv", type=Path, help="grava o cronograma completo neste arquivo (; e vírgula decimal)")
+    tabela.add_argument("--csv", type=Path, help="grava o cronograma completo neste arquivo novo (; e vírgula decimal); falha se o arquivo já existir")
     tabela.set_defaults(executar=executar_tabela)
 
     comparar = sub.add_parser("comparar", parents=[comum], help="alugar e investir vs. financiar")
