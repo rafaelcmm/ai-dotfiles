@@ -27,6 +27,7 @@ Where skills sit: user instructions — this file, `CLAUDE.md`, and direct reque
 - Paid traffic, analytics, product feed, or search visibility context: load `growth-platform-skills` rule and consult matching growth skills before generic skills.
 - Dart or Flutter context: load `flutter-skills` rule and consult matching `dart-*` and `flutter-*` skills before generic skills.
 - Trading-card-game card data context (sources, contracts, ingestion, card art): load `tcg-data-skills` rule and consult matching `tcg-*` skills before generic skills.
+- Personal or family finance context (budget, debt, investing, retirement, investment taxes in Brazil): load `personal-finance-skills` rule and consult `financas-diagnostico-familiar` before advising.
 - Live external account change (ads, analytics config, feeds, merchant or platform settings): load `live-account-mutations` rule and complete its gates before applying anything.
 - Action carrying the user's identity (PR/MR comment or review, push, publish, email, chat message): load `acting-in-the-users-name` rule; draft and hand over unless explicitly authorized for that action.
 
