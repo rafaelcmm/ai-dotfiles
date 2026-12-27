@@ -14,6 +14,7 @@ from pathlib import Path
 # Acima de 50% a.m. a entrada quase sempre é uma taxa anual digitada no campo
 # mensal; o limite também impede overflow em simulações de 1200 meses.
 JUROS_MENSAL_MAXIMO_PCT = 50.0
+# Teto de sanidade, em reais, para saldo, mínimo, teto de encargos e orçamento.
 SALDO_MAXIMO = 1e12
 
 
@@ -71,10 +72,10 @@ def ler_numero(valor: object, campo: str, minimo: float, maximo: float) -> float
 def validar_dividas(dados: object) -> list[Divida]:
     """Valida a estrutura JSON já decodificada e devolve as dívidas na ordem do arquivo.
 
+    O campo ``teto_encargos`` é opcional; ausente ou ``null`` significa sem teto.
+
     Args:
         dados: Valor decodificado do JSON; precisa ser uma lista não vazia de objetos.
-
-    O campo ``teto_encargos`` é opcional; ausente ou ``null`` significa sem teto.
 
     Returns:
         Dívidas validadas, preservando a ordem de entrada (critério de desempate).

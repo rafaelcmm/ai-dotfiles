@@ -12,6 +12,7 @@ from dividas import Divida, ErroEntrada
 
 # Resíduo de ponto flutuante abaixo deste valor conta como saldo zerado.
 EPSILON = 1e-6
+# Estratégias aceitas por ``simular``, na ordem em que a CLI as executa e imprime.
 ESTRATEGIAS = ("avalanche", "bola-de-neve")
 
 

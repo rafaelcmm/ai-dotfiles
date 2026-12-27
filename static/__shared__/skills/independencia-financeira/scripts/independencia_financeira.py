@@ -24,8 +24,11 @@ import sys
 
 # Horizonte máximo da simulação; além disso o plano é tratado como inatingível.
 LIMITE_MESES = 100 * 12
+# Linhas da grade de sensibilidade: taxas de retirada anual em %.
 TAXAS_RETIRADA_SENSIBILIDADE = (3.0, 3.5, 4.0, 5.0, 6.0)
+# Colunas da grade: retorno real central ± este passo, em pontos percentuais.
 PASSO_RETORNO_PP = 2.0
+# Teto de sanidade, em reais, para gasto, patrimônio, aporte e renda passiva.
 VALOR_MAXIMO = 1e12
 
 
@@ -88,8 +91,10 @@ def tabela_sensibilidade(
         retorno_pct: Retorno real anual central, em %.
 
     Returns:
-        Uma linha por taxa de retirada, com ``alvo`` e ``meses`` por retorno
-        (chave = retorno em % como texto); ``meses`` nulo significa "nunca".
+        Uma linha por taxa de ``TAXAS_RETIRADA_SENSIBILIDADE``, com
+        ``taxa_retirada_pct``, ``alvo`` e ``meses_por_retorno`` (chave = retorno
+        em % como texto, de ``-2 p.p.`` a ``+2 p.p.``); um prazo nulo significa
+        que o alvo não é atingido em 100 anos.
     """
     retornos = (retorno_pct - PASSO_RETORNO_PP, retorno_pct, retorno_pct + PASSO_RETORNO_PP)
     linhas = []

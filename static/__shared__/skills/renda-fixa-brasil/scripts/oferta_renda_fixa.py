@@ -10,9 +10,11 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+# Indexadores aceitos no campo ``tipo`` de ``--oferta``.
 TIPOS = ("cdi", "pre", "ipca")
 # (prazo máximo em dias corridos, alíquota %); None fecha a tabela.
 TABELA_REGRESSIVA: tuple[tuple[int | None, float], ...] = ((180, 22.5), (360, 20.0), (720, 17.5), (None, 15.0))
+# Prazo máximo aceito, em dias corridos (100 anos).
 PRAZO_MAXIMO_DIAS = 36_500
 # Faixa de taxa aceita por tipo; fora dela a entrada é quase sempre um erro de
 # unidade (ex.: 1,10 em vez de 110% do CDI).

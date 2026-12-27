@@ -152,6 +152,32 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+## Personal finance pack — Investidor Sardinha, AUVP, Mestres do Capitalismo
+
+Skills: `financas-diagnostico-familiar`, `orcamento-familiar`, `reserva-emergencia`,
+`quitacao-dividas`, `moradia-e-financiamento`, `renda-fixa-brasil`,
+`acoes-analise-fundamentalista`, `fiis-fundos-imobiliarios`, `investimento-exterior-etf`,
+`alocacao-de-carteira`, `independencia-financeira`, `ir-investimentos-pf`,
+`protecao-familiar-seguros`, `golpes-e-ofertas-suspeitas`, `aumento-de-renda` and
+`regras-financeiras-vigentes-br`.
+
+The method content is an original pt-BR synthesis of three sources:
+
+| Source | Kind | Citation |
+| --- | --- | --- |
+| Investidor Sardinha | public YouTube videos | `[S:<video id>]` |
+| AUVP | public YouTube videos | `[A:<video id>]` |
+| Mestres do Capitalismo | paid course, owned by the maintainer and used only as study material | `[C:<lesson>]` |
+
+No course material — videos, transcripts, PDFs or spreadsheets — is reproduced or
+redistributed here. The skills describe each method as presented by its source and do not
+speak for the authors; where the sources disagree, the skills record the divergence rather
+than pick a side.
+
+Volatile figures — tax rates, legal limits, guarantee caps and similar — were verified at
+primary sources on 2026-12-27 and are kept in `regras-financeiras-vigentes-br`, which also
+holds the re-verification protocol. They are not attributed to the channels or the course.
+
 ## Skills that are not third-party
 
 `revisao-texto-ptbr` is the maintainer's own prior work, generalized for reuse. Its

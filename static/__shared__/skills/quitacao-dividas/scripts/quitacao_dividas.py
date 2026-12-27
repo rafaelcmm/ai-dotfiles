@@ -28,6 +28,7 @@ from pathlib import Path
 from dividas import SALDO_MAXIMO, Divida, ErroEntrada, carregar_dividas, ler_numero, validar_dividas  # noqa: F401
 from simulacao_dividas import EPSILON, ESTRATEGIAS, ResultadoEstrategia, comparar, simular  # noqa: F401
 
+# Maior valor aceito em --max-meses: 100 anos.
 MAX_MESES_LIMITE = 1200
 
 

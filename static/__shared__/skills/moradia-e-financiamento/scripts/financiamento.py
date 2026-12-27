@@ -10,6 +10,7 @@ from __future__ import annotations
 import math
 from dataclasses import dataclass
 
+# Sistemas de amortização aceitos, já normalizados em maiúsculas.
 SISTEMAS = ("SAC", "PRICE")
 # Saldo abaixo deste valor conta como quitado (resíduo de ponto flutuante).
 EPSILON = 1e-7

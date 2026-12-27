@@ -18,6 +18,7 @@ from financiamento import (
     total_juros,
 )
 
+# Modos de amortização extra aceitos por ``amortizar_vs_investir``.
 MODOS_AMORTIZACAO = ("prazo", "parcela")
 # Variação em pontos percentuais usada na tabela de sensibilidade.
 PASSO_SENSIBILIDADE_PP = 2.0

@@ -26,6 +26,7 @@ from pathlib import Path
 from analise_moradia import ParametrosComparacao, amortizar_vs_investir, comparar_aluguel_compra, sensibilidade
 from financiamento import ErroEntrada, cronograma, taxa_mensal_equivalente, total_juros
 
+# Tetos de sanidade das flags: valores em reais e prazo de até 50 anos.
 VALOR_MAXIMO = 1e10
 PRAZO_MAXIMO_MESES = 600
 
