@@ -62,10 +62,13 @@ if [ -n "$HOME_ABS" ] && [ "$HOME_ABS" != "/" ]; then
     [[ "${ABS#"$MEMORY_ROOT"}" =~ ^[^/]+/memory/[^/]+\.md$ ]]; then
     EXEMPT=true
   fi
-  # Plan mode saves plans as Markdown files directly inside ~/.claude/plans/: the
-  # same flat-file rule, so nothing else under ~/.claude becomes writable.
+  # Plan mode saves plans as Markdown files inside ~/.claude/plans/, and plan review
+  # writes drafts one folder down (<session-id>-drafts/plan-for-review.md). Allow any
+  # Markdown file at any depth below that root and nothing else under ~/.claude. ABS is
+  # resolved, so a `..` or a symlink leading out of the folder no longer matches.
   PLANS_ROOT="$HOME_ABS/.claude/plans/"
-  if [[ "$ABS" == "$PLANS_ROOT"* ]] && [[ "${ABS#"$PLANS_ROOT"}" =~ ^[^/]+\.md$ ]]; then
+  if [[ "$ABS" == "$PLANS_ROOT"* ]] &&
+    [[ "${ABS#"$PLANS_ROOT"}" =~ ^([^/]+/)*[^/]+\.md$ ]]; then
     EXEMPT=true
   fi
 fi

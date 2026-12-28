@@ -1,5 +1,5 @@
 //! Behavioural tests for the session exemptions of the shipped `guard-paths.sh` hook:
-//! the session scratchpad, plan files and `CLAUDE_PROJECT_DIR`.
+//! the session scratchpad, plan files and drafts, and `CLAUDE_PROJECT_DIR`.
 //!
 //! They drive the real script through the helpers in `guard_paths_tests`, with a fake
 //! `HOME`, a throwaway repository as working directory and, where a test opts in, a
@@ -80,21 +80,32 @@ fn only_the_scratchpad_shape_of_the_current_user_is_exempt() {
 }
 
 #[test]
-fn plan_markdown_is_writable_but_nothing_else_under_claude() {
+fn plan_markdown_at_any_depth_is_writable_but_nothing_else_under_claude() {
     let home = tempdir().unwrap();
     let repo = tempdir().unwrap();
     init_repo(repo.path());
     let plans = home.path().join(".claude/plans");
 
-    assert_eq!(
-        verdict(home.path(), repo.path(), &plans.join("a-plan.md")),
-        0
-    );
     for target in [
-        plans.join("nested/a.md"),
+        plans.join("a-plan.md"),
+        plans.join("0b6f-session-drafts/plan-for-review.md"),
+    ] {
+        assert_eq!(
+            verdict(home.path(), repo.path(), &target),
+            0,
+            "{} must be allowed",
+            target.display()
+        );
+    }
+    for target in [
         plans.join("run.sh"),
+        plans.join("0b6f-session-drafts/run.sh"),
+        plans.join("0b6f-session-drafts/../../agents/x.md"),
+        plans.join("../CLAUDE.md"),
+        plans.join("0b6f-session-drafts/.git/x.md"),
         home.path().join(".claude/agents/x.md"),
         home.path().join(".claude/CLAUDE.md"),
+        home.path().join(".zshrc"),
     ] {
         assert_eq!(
             verdict(home.path(), repo.path(), &target),
@@ -103,6 +114,21 @@ fn plan_markdown_is_writable_but_nothing_else_under_claude() {
             target.display()
         );
     }
+}
+
+#[cfg(unix)]
+#[test]
+fn a_symlink_inside_plans_cannot_carry_a_write_out_of_it() {
+    let home = tempdir().unwrap();
+    let repo = tempdir().unwrap();
+    init_repo(repo.path());
+    let plans = home.path().join(".claude/plans");
+    std::fs::create_dir_all(&plans).unwrap();
+    let outside = tempdir().unwrap();
+    std::os::unix::fs::symlink(outside.path(), plans.join("escape-drafts")).unwrap();
+
+    let target = plans.join("escape-drafts/plan-for-review.md");
+    assert_eq!(verdict(home.path(), repo.path(), &target), 2);
 }
 
 #[test]
