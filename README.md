@@ -20,6 +20,7 @@ alongside the skills.
 
 - Rust toolchain installed (`cargo` available in `PATH`). Install guide: https://www.rust-lang.org/tools/install
 - Network access to GitHub for update checks and release downloads.
+- `GITHUB_TOKEN` in the environment for a first install, or an update that moves many skill pins. External skills are listed through the GitHub API, which allows only 60 anonymous requests per hour; a full install needs over 200. Completed downloads are cached, so an interrupted run resumes.
 
 ## Test split
 
