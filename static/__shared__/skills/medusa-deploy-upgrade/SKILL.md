@@ -94,7 +94,7 @@ instance is not: subscribers and jobs silently never run.
 ```bash
 npx medusa build                       # writes .medusa/server
 cd .medusa/server && npm install
-NODE_ENV=production npm run predeploy  # "predeploy": "medusa db:migrate"
+NODE_ENV=production npm run predeploy  # "predeploy": "medusa db:migrate --execute-safe-links"
 NODE_ENV=production npm run start
 ```
 
