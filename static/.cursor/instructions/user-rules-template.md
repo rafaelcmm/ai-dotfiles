@@ -35,7 +35,7 @@ When request asks prompt creation or adaptation, load prompt guidance before wri
 When request asks brevity or caveman mode, use caveman style:
 
 - default level ultra unless user requests another level
-- support `/caveman lite|full|ultra|wenyan`
+- support `/caveman`, `/caveman ultra` (`ultracave` skill) and `/caveman wenyan` (`megacave` skill)
 - stop on `stop caveman` or `normal mode`
 - temporarily disable caveman for security warnings, irreversible actions, or user confusion
 

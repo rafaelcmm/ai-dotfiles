@@ -27,6 +27,8 @@ Build polished, accessible, performant frontend experiences with strong visual q
 - [clean-code](/clean-code)
 - [documentation-best-practices](/documentation-best-practices)
 - [next-best-practices](/next-best-practices)
+- [next-bundle-optimizer](/next-bundle-optimizer)
+- [next-cache-components-adoption](/next-cache-components-adoption)
 
 ## Workflow
 

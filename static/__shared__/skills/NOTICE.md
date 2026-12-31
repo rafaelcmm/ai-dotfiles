@@ -6,7 +6,7 @@ what, from where, and under what terms.
 ## obra/superpowers — MIT
 
 Source: <https://github.com/obra/superpowers>
-Studied at commit `2ce8aa15d05bd57213e6f746f953aafb7ded7a8b`.
+Studied at commit `522986dabe61efd8bee711a6ffe30df679cf6195`.
 
 Companion repositories read at the same time:
 
@@ -108,7 +108,7 @@ repository that vendored it.
 ## Flutter agent-plugins — BSD-3-Clause
 
 Source: <https://github.com/flutter/agent-plugins>, commit
-`b7d5a0be4195b82fe073620fb52f594b0809eacf`.
+`4525385100af3536abbe04230bcf2fea265ae56d`.
 
 The 25 `dart-*` and `flutter-*` skills are installed unmodified as external sources
 declared in `static/external-skills.toml`; each keeps upstream's text as fetched.

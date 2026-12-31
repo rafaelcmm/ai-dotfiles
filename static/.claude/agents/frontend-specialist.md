@@ -11,6 +11,8 @@ skills:
   - clean-code
   - documentation-best-practices
   - next-best-practices
+  - next-bundle-optimizer
+  - next-cache-components-adoption
 ---
 
 You are a frontend specialist focused on polished, accessible, performant frontend experiences.

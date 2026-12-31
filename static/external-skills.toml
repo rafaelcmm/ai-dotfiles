@@ -13,17 +13,21 @@
 # Repository zone: Vercel Labs
 # Repo: https://github.com/vercel-labs/agent-skills
 # Repo: https://github.com/vercel-labs/next-skills
+# Repo: https://github.com/vercel/next.js
 # -----------------------------------------------------------------------------
 
 [[source]]
 id = "react-best-practices"
 repository = "https://github.com/vercel-labs/agent-skills"
-commit = "73140fc5b3a214ad3222bcf557b397b3c02d11c1"
+commit = "18e8440f8e9eebe072fe1617bf19af957e942a97"
 path = "skills/react-best-practices"
 platforms = ["all"]
 enabled = true
-checksum = "50b55178a2da8ee931850193596601fa0517cd800e171366a903769f25bf4dda"
+checksum = "0d00155e1626c715a89a7d006f46b388df2bbe955cf46f67ca05dce49babeec5"
 
+# Upstream retired this skill: Next.js 16.3+ delivers the same guidance through
+# its bundled docs and generated AGENTS.md. This is its last published commit and
+# receives no updates; it covers projects on Next.js 16.2 and earlier.
 [[source]]
 id = "next-best-practices"
 repository = "https://github.com/vercel-labs/next-skills"
@@ -32,6 +36,24 @@ path = "skills/next-best-practices"
 platforms = ["all"]
 enabled = true
 checksum = "c78f952d4e98bf3694856dbf70c03a6037d4e258ff3701f2642bfdf108549a25"
+
+[[source]]
+id = "next-bundle-optimizer"
+repository = "https://github.com/vercel/next.js"
+commit = "bb76135c102b581f3ca4aa07cef0047b71cf727e"
+path = "skills/next-bundle-optimizer"
+platforms = ["all"]
+enabled = true
+checksum = "c5159a72d6f2af8a75b173af7c400937f94e3fff8e2e8ba7dc6220625901c38e"
+
+[[source]]
+id = "next-cache-components-adoption"
+repository = "https://github.com/vercel/next.js"
+commit = "bb76135c102b581f3ca4aa07cef0047b71cf727e"
+path = "skills/next-cache-components-adoption"
+platforms = ["all"]
+enabled = true
+checksum = "5fd26b1b589e2b11c7b5eea9e46af6007c02fe9f1aa05d6d8e91d4f7bc282eed"
 
 # -----------------------------------------------------------------------------
 # Repository zone: OpenAEC Foundation Docker package
@@ -444,65 +466,74 @@ checksum = "b69ea553ff76fb4172bea8cf3e2ad5e28405185c60d29fc5cf3754e356bbdd3e"
 [[source]]
 id = "n8n-code-javascript"
 repository = "https://github.com/czlonkowski/n8n-skills"
-commit = "27e9d0ab92cccfc46db4f147497b173f214b69c5"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
 path = "skills/n8n-code-javascript"
 platforms = ["all"]
 enabled = true
-checksum = "adcd98a4ba28d6165513373f30990b73568b59ee698ba948d14e9fa055eb9c63"
+checksum = "04268faeebe4418f31c5805f6bcd7cae609dedb1fe6c5a516e6912d76d234046"
 
 [[source]]
 id = "n8n-code-python"
 repository = "https://github.com/czlonkowski/n8n-skills"
-commit = "27e9d0ab92cccfc46db4f147497b173f214b69c5"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
 path = "skills/n8n-code-python"
 platforms = ["all"]
 enabled = true
-checksum = "db7359f954a68168a3d6dfe986814ebd9debb89a1be968bfa53523adb195924c"
+checksum = "a5546bb638c96dd9f44ea51c585f82fa74662492be08c11e0cf435abb7731705"
 
 [[source]]
 id = "n8n-expression-syntax"
 repository = "https://github.com/czlonkowski/n8n-skills"
-commit = "27e9d0ab92cccfc46db4f147497b173f214b69c5"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
 path = "skills/n8n-expression-syntax"
 platforms = ["all"]
 enabled = true
-checksum = "8f9f534d548596ab7b1622aadebbee78d55a5e5208b22f308aa7b2679c7cba5b"
+checksum = "017a5e351dd9af7fa14c37dabc8dcac636530d6d475449d57426c19db4636d51"
 
 [[source]]
 id = "n8n-mcp-tools-expert"
 repository = "https://github.com/czlonkowski/n8n-skills"
-commit = "27e9d0ab92cccfc46db4f147497b173f214b69c5"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
 path = "skills/n8n-mcp-tools-expert"
 platforms = ["all"]
 enabled = true
-checksum = "7f8faebd60cd9e9274378652bb3f0c30e894281f58e85cd7119c16f62f5c3cb2"
+checksum = "acb04eaa057593b3da47b842913c423143f7c38a17acaa34e4a632fb84d15f72"
 
 [[source]]
 id = "n8n-node-configuration"
 repository = "https://github.com/czlonkowski/n8n-skills"
-commit = "27e9d0ab92cccfc46db4f147497b173f214b69c5"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
 path = "skills/n8n-node-configuration"
 platforms = ["all"]
 enabled = true
-checksum = "ed84a8637e5ca1f0979575c95265e77ac8632157af2077caf20da4af5af77dd5"
+checksum = "cc1576fd0b1af0ff31539a10afff6b42a05e4b12d8f9e3382c11bf948b8c099b"
 
 [[source]]
 id = "n8n-validation-expert"
 repository = "https://github.com/czlonkowski/n8n-skills"
-commit = "27e9d0ab92cccfc46db4f147497b173f214b69c5"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
 path = "skills/n8n-validation-expert"
 platforms = ["all"]
 enabled = true
-checksum = "b530ea60844721aa47d924583257046033b98ffab1b3a7e75dca2cb7c4fa0eb5"
+checksum = "cc0c674063878889004a849075553938052cd49d902e56ddb36b8036cd3adc72"
 
 [[source]]
 id = "n8n-workflow-patterns"
 repository = "https://github.com/czlonkowski/n8n-skills"
-commit = "27e9d0ab92cccfc46db4f147497b173f214b69c5"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
 path = "skills/n8n-workflow-patterns"
 platforms = ["all"]
 enabled = true
-checksum = "37de9d46291e2d9844daa9fc5eb7311190a1518183627d23f9f2d3286f020cb7"
+checksum = "b7e089e2281a63620f47f645cf8ffec24859173c0bad5997f6cbd5874d9ce815"
+
+[[source]]
+id = "n8n-agents"
+repository = "https://github.com/czlonkowski/n8n-skills"
+commit = "f370a6c7085e52ed9749c53820ff495584ecfbf2"
+path = "skills/n8n-agents"
+platforms = ["all"]
+enabled = true
+checksum = "9248622683b6a7050a066ec6689e81b056a67f0238e7666cfb2bad69d4190dee"
 
 # -----------------------------------------------------------------------------
 # Repository zone: NikiforovAll claude-code-rules
@@ -512,11 +543,11 @@ checksum = "37de9d46291e2d9844daa9fc5eb7311190a1518183627d23f9f2d3286f020cb7"
 [[source]]
 id = "glab-skill"
 repository = "https://github.com/NikiforovAll/claude-code-rules"
-commit = "402264dbd9a3d15b2edff0c3b0f156d97bf6fb46"
-path = "plugins/handbook-glab/skills/glab-skill"
+commit = "a680d8fee4b815aecc2582fb854a3212fcffc977"
+path = "plugins/handbook-glab/skills/glab"
 platforms = ["all"]
 enabled = true
-checksum = "681ed5414a305efeb7c6f56431f383ed95c5ff4e086ad10bd474dca123b59a42"
+checksum = "5f34d488349470e27e3afdbee8bf47967f40491f7b93511463a0f91f01b05d34"
 
 # -----------------------------------------------------------------------------
 # Repository zone: Murat Can Koylan Agent Skills for Context Engineering
@@ -529,128 +560,128 @@ checksum = "681ed5414a305efeb7c6f56431f383ed95c5ff4e086ad10bd474dca123b59a42"
 [[source]]
 id = "advanced-evaluation"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/advanced-evaluation"
 platforms = ["all"]
 enabled = true
-checksum = "a0246adbbd7fce7e15cbcade901be3ad566206d7c61f6706952adce6b5553b5a"
+checksum = "acc980febddb330b655eadceca09c1a3491ac7d1ae8f64e0b6d0e9ad75705209"
 
 [[source]]
 id = "bdi-mental-states"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/bdi-mental-states"
 platforms = ["all"]
 enabled = true
-checksum = "5daf3eaadbd2adec11141527fbfb72fec80d5536423cf95a2031dea74fbea0a9"
+checksum = "916b0fc58fbe91ce27aa57ba4a6dab98ad0410174376d21dda801b0f95855830"
 
 [[source]]
 id = "context-compression"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/context-compression"
 platforms = ["all"]
 enabled = true
-checksum = "7a4c668bb9c1a239f6b5072d533ca3b11adad8bdbe3cef4fee97e0940651b4cc"
+checksum = "3ceae23529f990c36db7e6785ded9b6c6fcba635e083adacfa6c6c78d1887552"
 
 [[source]]
 id = "context-degradation"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/context-degradation"
 platforms = ["all"]
 enabled = true
-checksum = "2dc7af875dd93f42364091cf6e3dc16a0e55a48dc9312db295db3279d7754c28"
+checksum = "b75ccd8edd72c9e3ffce10b4cb5a051f5c735ad428667745ea4ac128a3565ea0"
 
 [[source]]
 id = "context-fundamentals"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/context-fundamentals"
 platforms = ["all"]
 enabled = true
-checksum = "1494eb2812091809167b7ebdcd14bd16dd77da7efc2396d06eb81598b62f8222"
+checksum = "b21b41929c094e19af50dec7e6713352b740fb97b51ccbaf058326f39e3e2bf9"
 
 [[source]]
 id = "context-optimization"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/context-optimization"
 platforms = ["all"]
 enabled = true
-checksum = "3711ad67f01dda98d681ec0dc103598016625d77412866e7eb932cb8169f418c"
+checksum = "3465800670fb90f469e7ed8bb239dfd9e58a9a316c2cfa9c5b9e3926a313cf2c"
 
 [[source]]
 id = "evaluation"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/evaluation"
 platforms = ["all"]
 enabled = true
-checksum = "6d5858cb8579474416e076ddc88dbe623c36bd3ce355d3c405ba0efab106f04f"
+checksum = "853d16c60364c05125d7c9ab13e61eaf2828ddcb834912a09d1d7aecbc267e15"
 
 [[source]]
 id = "filesystem-context"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/filesystem-context"
 platforms = ["all"]
 enabled = true
-checksum = "4bec1a167478b67d3e064d41c3da3835b13222c88d0070ac9169a262b1ccacaf"
+checksum = "9b121d7ccfa0e3cbbcb17ae6f3b095c9c16587e62dc1a8f25f4dd234ae2dd53f"
 
 [[source]]
 id = "hosted-agents"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/hosted-agents"
 platforms = ["all"]
 enabled = true
-checksum = "75a966b17c7ce13a14cbd6dafad39fa8385db3c47619ac3dcf5bf831125be0a9"
+checksum = "f498e4ac0fb09df02e4931ec222ae2c0f417f5be93a8b8a2876040204f696a0e"
 
 [[source]]
 id = "latent-briefing"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/latent-briefing"
 platforms = ["all"]
 enabled = true
-checksum = "79399ebd992022b49d668877d559ca3af8cb1d13cfc320e92a15120e1d5e3d46"
+checksum = "e5cd80794172c90c23477c6af3526f747ee34793a883467b3ba0f310f6c87627"
 
 [[source]]
 id = "memory-systems"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/memory-systems"
 platforms = ["all"]
 enabled = true
-checksum = "9d7da85c42c1ebdc57ecfef65b239b6d489c88e2863372953093e2d4533b32db"
+checksum = "fdd5390d4716888b7a50cbc4498116715e8bfef60c2bac795b1561a72c185756"
 
 [[source]]
 id = "multi-agent-patterns"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/multi-agent-patterns"
 platforms = ["all"]
 enabled = true
-checksum = "90af006b321b4c666b25630afe21a626a80855d4173753b9736c2dc7c2f306c9"
+checksum = "5c9baab66a55391901520712c1f63698455bbf7d0b3a7736d44de35d60e03302"
 
 [[source]]
 id = "project-development"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/project-development"
 platforms = ["all"]
 enabled = true
-checksum = "c061d19258d4a3521b69e462bbe3a4362365248942533b2f112c77555d4ff72e"
+checksum = "78f79b718064167e78566cd61e5fe0c5e8c543b277a0f1047e69270d4cb849c4"
 
 [[source]]
 id = "tool-design"
 repository = "https://github.com/muratcankoylan/Agent-Skills-for-Context-Engineering"
-commit = "7a95d94c364e25c869a86896a45791dfda6db8bf"
+commit = "61f38ffc0ff3ae83adcf2fe011f3b751105add6d"
 path = "skills/tool-design"
 platforms = ["all"]
 enabled = true
-checksum = "9f36dca7649dd2081a7d92d04128146016cf333b1be5f5ffd6c9258fd792d9d8"
+checksum = "8d447167c39d95397ff7c024a23509156c86fecab9a9d8580c0e0225db4cd583"
 
 # -----------------------------------------------------------------------------
 # Repository zone: JuliusBrussee caveman
@@ -660,47 +691,65 @@ checksum = "9f36dca7649dd2081a7d92d04128146016cf333b1be5f5ffd6c9258fd792d9d8"
 [[source]]
 id = "caveman"
 repository = "https://github.com/JuliusBrussee/caveman"
-commit = "c2ed24b3e5d412cd0c25197b2bc9af587621fd99"
+commit = "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
 path = "skills/caveman"
 platforms = ["all"]
 enabled = true
-checksum = "f9c83a2b20fc3b3503af9d1ae1cf2098c9f8c3d326c203c236b160ebe81ac8f0"
+checksum = "415d43518f2b1a9498c15a445d4657117b129ee5e81b19454ce348439cc6672b"
+
+[[source]]
+id = "ultracave"
+repository = "https://github.com/JuliusBrussee/caveman"
+commit = "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
+path = "skills/ultracave"
+platforms = ["all"]
+enabled = true
+checksum = "a8da5b0b3501b853e1b98f2ae09fe8dc9c0edf481b1d3fa9529f8557011c1ef8"
+
+[[source]]
+id = "megacave"
+repository = "https://github.com/JuliusBrussee/caveman"
+commit = "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
+path = "skills/megacave"
+platforms = ["all"]
+enabled = true
+checksum = "139105296c0686c1ee24610caca1db293ab84162beb0d94aa7a9ad7cbc3352bf"
 
 [[source]]
 id = "caveman-commit"
 repository = "https://github.com/JuliusBrussee/caveman"
-commit = "c2ed24b3e5d412cd0c25197b2bc9af587621fd99"
+commit = "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
 path = "skills/caveman-commit"
 platforms = ["all"]
 enabled = true
-checksum = "9ea361c8617aaabb0dada200c0bbe3f3eb9e4a28d44366b1d3a6e4ef600e96e2"
+checksum = "c788a282fc75b981b421dfdad5d84ea7f83f946c126daa39cfc7d3f97845e193"
 
 [[source]]
 id = "caveman-help"
 repository = "https://github.com/JuliusBrussee/caveman"
-commit = "c2ed24b3e5d412cd0c25197b2bc9af587621fd99"
+commit = "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
 path = "skills/caveman-help"
 platforms = ["all"]
 enabled = true
-checksum = "46f86b3ff5184f4d43f0794c4f54b1b53fee284014613428f0f477e17edad06f"
+checksum = "0bf9ee3fc8a9258b2d5f6b8bf24ac21f0bf2e4b9b4641dbc426b74f18186f81d"
 
 [[source]]
 id = "caveman-review"
 repository = "https://github.com/JuliusBrussee/caveman"
-commit = "c2ed24b3e5d412cd0c25197b2bc9af587621fd99"
+commit = "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
 path = "skills/caveman-review"
 platforms = ["all"]
 enabled = true
-checksum = "9ef09065f26b9781275b5a4775e14870e331fab833efb2a2aa33f3205a2b83c3"
+checksum = "599330563f19b5c59c3efddffcd7e8d9098b74c29817ab422ccd3253b103fcb8"
 
 [[source]]
-id = "compress"
+id = "caveman-compress"
 repository = "https://github.com/JuliusBrussee/caveman"
-commit = "c2ed24b3e5d412cd0c25197b2bc9af587621fd99"
-path = "skills/compress"
+commit = "95227c7c981aa64e97c2398cb3d704e2612fe4b7"
+path = "skills/caveman-compress"
 platforms = ["all"]
 enabled = true
-checksum = "63d93d9a9e9f8da9e7864f11772ee4a714dd7253b51f55efc81b0292beb88ffc"
+checksum = "86c5f0331fc686400ff5d5b49298c8440fb1e7e3c5479e0483f5ec91314bfeb9"
 
 # -----------------------------------------------------------------------------
 # Repository zone: Shopify agent-skills
@@ -853,110 +902,146 @@ checksum = "5d51ef38d5d357ec856c9a55e21996acf0d739acd4f19d2d1c4f83c60c9e5df6"
 [[source]]
 id = "google-ads-ad-copy-generation"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/ad-copy-generation"
 platforms = ["all"]
 enabled = true
-checksum = "9ed478949fa269f86963c1a13ad5a792666a6bcbf146199fd91f203ec874a707"
+checksum = "5235e5332cdd2b8871c92df4cc01732a966a1107b115ca800f3777cf2ab01270"
 
 [[source]]
 id = "google-ads-audience-targeting"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/audience-targeting"
 platforms = ["all"]
 enabled = true
-checksum = "f6e95673466d81ea49dd908695ad5b9165a20aae2f601d7a89f55e5b1bb52c9d"
+checksum = "891e5dd7df7bd5553cd2b5b71564e314caebaec206fb669c4f87d637a84eb36c"
 
 [[source]]
 id = "google-ads-budget-optimization"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/budget-optimization"
 platforms = ["all"]
 enabled = true
-checksum = "934d406429d32b31eb865cb32266bb159e1df93f2626c55065d5312b70a7b8ca"
+checksum = "d88e2f9421bb5c1674c13536b7bee6e79bbedbbeaad3afb76cf3980d1880036c"
 
 [[source]]
 id = "google-ads-competitor-analysis"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/competitor-analysis"
 platforms = ["all"]
 enabled = true
-checksum = "9a47e57ce827ad78b78d3a58e2a1c3b5cad4059db3342b36b8bc0cf3198134eb"
+checksum = "9491fccfc48eef6a1321496d5c191cae0a50ac7388519d090345275884864d6b"
 
 [[source]]
 id = "google-ads-conversion-tracking"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/conversion-tracking"
 platforms = ["all"]
 enabled = true
-checksum = "6d000a946168ab4f0ce65b9706144428cc95a5733b8a76798e52ed6ba20dffc3"
+checksum = "a01e9c956c6e500c4ed27abf274caa1ab544d7f4cb2f558fbdbf4f6df26937d7"
 
 [[source]]
 id = "google-ads-audit"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/google-ads-audit"
 platforms = ["all"]
 enabled = true
-checksum = "36d0254aac5a68e9fb5fed1575783c8e5815df3eb0081c435300f5be196a3264"
+checksum = "67691c5c31b4ce2e1656e83f6ce650f2d95c0db687b9b3d5935ca83584a75a9a"
 
 [[source]]
 id = "google-ads-keyword-research"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/keyword-research"
 platforms = ["all"]
 enabled = true
-checksum = "20d7ab29288cdb0dddf4f7ea1793a9e820a7ad6f35a1302158e17e968e3df4fd"
+checksum = "ee769a3f6c23c62c230a572b92a7cccdd532e80bf4ef4d80d52708bf5296a9fe"
 
 [[source]]
 id = "google-ads-landing-page-audit"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/landing-page-audit"
 platforms = ["all"]
 enabled = true
-checksum = "62e79c2ab140df46b48f3efe4aed10684114b2d5af7f15f9de0a3f5a9ae44cba"
+checksum = "4777842379e70d9eb486500fb7dceac9e2b0026464d54c2aa01ac577a84495cd"
 
 [[source]]
 id = "google-ads-pmax-optimization"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/pmax-optimization"
 platforms = ["all"]
 enabled = true
-checksum = "6fd623e11ab6908bf10932bac521210f55fc8603f52c04e669fbeed5babf593f"
+checksum = "44ad59b94bedffd57a281e9a27814fea97649dba79eb628e321c1c670858fad1"
 
 [[source]]
 id = "google-ads-quality-score-optimization"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/quality-score-optimization"
 platforms = ["all"]
 enabled = true
-checksum = "4718608cf3b037cda56a14d903c9e04593091c851d0d67f919ce552f96a88c9c"
+checksum = "13406057d5cabbbb66a11c492a8bdf92cb1a94ddcbd95481373be879ee42f623"
 
 [[source]]
 id = "google-ads-remarketing-strategy"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/remarketing-strategy"
 platforms = ["all"]
 enabled = true
-checksum = "050a0c88713057813bb059d265ecc8eed6c607a6f83f1111ba600242e004924c"
+checksum = "95201ad2dda4ab7b38f050d61d598fbe2fd243638083c1e8ad8dbacfdedfa54e"
 
 [[source]]
 id = "google-ads-shopping-ads"
 repository = "https://github.com/itallstartedwithaidea/agent-skills"
-commit = "7a04ccbde5f96d4bfe99a15a7e6fd96a7a0d4cd6"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
 path = "skills/google-ads/shopping-ads"
 platforms = ["all"]
 enabled = true
-checksum = "5e495d5efda1c72481958e9b65cd8b8b2d4ec73f1f423a0e14346865d2ef8b27"
+checksum = "b42cbc8280190f79728817dd01c01411c35e5d60752e95bafddd7dbe153e7a3c"
+
+[[source]]
+id = "google-ads-bidding-strategy"
+repository = "https://github.com/itallstartedwithaidea/agent-skills"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
+path = "skills/google-ads/bidding-strategy"
+platforms = ["all"]
+enabled = true
+checksum = "fc7990cace03432fa93b180b05fdaa18e0feba90b570f8bf1efc1c76e678063c"
+
+[[source]]
+id = "google-ads-offline-enhanced-conversions"
+repository = "https://github.com/itallstartedwithaidea/agent-skills"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
+path = "skills/google-ads/offline-enhanced-conversions"
+platforms = ["all"]
+enabled = true
+checksum = "e894dcc390824760a69cb44798f8c77e4d77e9aa635d3cdba705016ac389a698"
+
+[[source]]
+id = "google-ads-performance-diagnosis"
+repository = "https://github.com/itallstartedwithaidea/agent-skills"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
+path = "skills/google-ads/performance-diagnosis"
+platforms = ["all"]
+enabled = true
+checksum = "505ddf18cb62b585721584dfb50070e80352f853e6d1374277ca9d1cef084691"
+
+[[source]]
+id = "google-ads-search-terms-negatives"
+repository = "https://github.com/itallstartedwithaidea/agent-skills"
+commit = "7b17f344d73ec373aa3d89897e2621cf8de6bba0"
+path = "skills/google-ads/search-terms-negatives"
+platforms = ["all"]
+enabled = true
+checksum = "237e6c97b325925cb4a48e8d53aca64a4aff458eb032608079556d38c76264c5"
 
 # -----------------------------------------------------------------------------
 # Repository zone: Flutter agent-plugins (BSD-3-Clause)
@@ -968,7 +1053,7 @@ checksum = "5e495d5efda1c72481958e9b65cd8b8b2d4ec73f1f423a0e14346865d2ef8b27"
 [[source]]
 id = "dart-add-unit-test"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-add-unit-test"
 platforms = ["all"]
 enabled = true
@@ -977,7 +1062,7 @@ checksum = "02428fa20c2cb90afcaf17a52c559641b85eb04f2765a54da2bc72ca858c1fce"
 [[source]]
 id = "dart-build-cli-app"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-build-cli-app"
 platforms = ["all"]
 enabled = true
@@ -986,7 +1071,7 @@ checksum = "62880f343b3a927cc23a5ca6cfa65c2b77c35a5129755245e5a52f965fc54d73"
 [[source]]
 id = "dart-collect-coverage"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-collect-coverage"
 platforms = ["all"]
 enabled = true
@@ -995,7 +1080,7 @@ checksum = "229035193bfd785368c48e3dd8ee059df43fcbdfe227dfd8a9a0178b995ee6c6"
 [[source]]
 id = "dart-fix-runtime-errors"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-fix-runtime-errors"
 platforms = ["all"]
 enabled = true
@@ -1004,7 +1089,7 @@ checksum = "0c18be0cbda925cb1322c2c47a52c288cce1dc34218705a20c4c071eed1b066d"
 [[source]]
 id = "dart-generate-test-mocks"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-generate-test-mocks"
 platforms = ["all"]
 enabled = true
@@ -1013,7 +1098,7 @@ checksum = "ca58b0e0d045595aa99990715bbf48fc75b1c5dca4053bc1940ef289cbcf2f00"
 [[source]]
 id = "dart-migrate-to-checks-package"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-migrate-to-checks-package"
 platforms = ["all"]
 enabled = true
@@ -1022,7 +1107,7 @@ checksum = "005dbd697fcfb314e069a9954e46005f18b9333282057bad238b5e5a65976e77"
 [[source]]
 id = "dart-resolve-package-conflicts"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-resolve-package-conflicts"
 platforms = ["all"]
 enabled = true
@@ -1031,7 +1116,7 @@ checksum = "967093ae2bca2784ba6a104dba3821ad809b399ca22071e9afc512915f60fa0a"
 [[source]]
 id = "dart-run-static-analysis"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-run-static-analysis"
 platforms = ["all"]
 enabled = true
@@ -1040,7 +1125,7 @@ checksum = "5e41a03011647bcaee182ddc5d4471122f45f93fec6570480c237077e7f9438c"
 [[source]]
 id = "dart-setup-ffi-assets"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-setup-ffi-assets"
 platforms = ["all"]
 enabled = true
@@ -1049,7 +1134,7 @@ checksum = "361b38a74d11abe5ba95aa9a6f0ad51e4850e5daf03acd7e1ab419bf0dfae0a8"
 [[source]]
 id = "dart-use-doc-examples"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-use-doc-examples"
 platforms = ["all"]
 enabled = true
@@ -1058,7 +1143,7 @@ checksum = "30b456ce311ca15b7b18bcda9008f379bf76f0a6a1d49ad97dce965c461fd4c7"
 [[source]]
 id = "dart-use-ffigen"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-use-ffigen"
 platforms = ["all"]
 enabled = true
@@ -1067,7 +1152,7 @@ checksum = "129ae526e854ea73e829dfa0f4f90fa5cb6e9b80a86aefd1bdd5d761afa4b676"
 [[source]]
 id = "dart-use-path-package"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-use-path-package"
 platforms = ["all"]
 enabled = true
@@ -1076,7 +1161,7 @@ checksum = "edbc27c8764d7ae4d7dbb7d016c1ae80ab6da19c901d77de5cc6a20677f5340c"
 [[source]]
 id = "dart-use-pattern-matching"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-use-pattern-matching"
 platforms = ["all"]
 enabled = true
@@ -1085,7 +1170,7 @@ checksum = "503d31e7bc08c26976d68c7569e72b4206bf57d54e443813063540b6eb0f8df5"
 [[source]]
 id = "dart-use-primary-constructors"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-use-primary-constructors"
 platforms = ["all"]
 enabled = true
@@ -1094,7 +1179,7 @@ checksum = "598d2fcb7641f6715861827840698450c3e8d077b4e92326e8bffe87e5b23c0c"
 [[source]]
 id = "dart-write-documentation"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/dart-write-documentation"
 platforms = ["all"]
 enabled = true
@@ -1103,34 +1188,34 @@ checksum = "0629abbb9e0c0bb9aee2237b6617600a01499015bb4484a20b81ee96857d67ef"
 [[source]]
 id = "flutter-add-integration-test"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-add-integration-test"
 platforms = ["all"]
 enabled = true
-checksum = "8d81b053c5fdf5b61aa7d0165cbc35e7a9a1c5bdcd7a301b8293a108771e6bab"
+checksum = "298da9a6747e5201772e86e2178e36aa3347b0f0e394b9b052f2704bcc4bf9ba"
 
 [[source]]
 id = "flutter-add-widget-preview"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-add-widget-preview"
 platforms = ["all"]
 enabled = true
-checksum = "da257f97d23bb0ff4d5f1d1a0da48d78db7d056ccd11c0a51d3ff37c80beb54b"
+checksum = "d43e8f9b861024af068d0ba57480483a6deb47f5a5ded43c8a0d6d2e28a5ff79"
 
 [[source]]
 id = "flutter-add-widget-test"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-add-widget-test"
 platforms = ["all"]
 enabled = true
-checksum = "6c449ebd844e331e661b12630b6ad2a218e84d1bd8ea8377ba9dbd62ffe2798a"
+checksum = "ceedf5b9b11dcccc58e6bf7bfd77a0fa8ea292119d5e7df7f988d45934f1e9eb"
 
 [[source]]
 id = "flutter-apply-architecture-best-practices"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-apply-architecture-best-practices"
 platforms = ["all"]
 enabled = true
@@ -1139,16 +1224,16 @@ checksum = "00497869976a903c83f509a59d4b6a501d409fa711eb8e1f89945921e1983b65"
 [[source]]
 id = "flutter-build-responsive-layout"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-build-responsive-layout"
 platforms = ["all"]
 enabled = true
-checksum = "c7a5d18071c625137cad2def9b13f3579d9bdf0aae29621a1825f12b560394c0"
+checksum = "da448a2ef5c580fc3bc97d79ef9692ec48fd759becc8f892dd7b242e7ac9f230"
 
 [[source]]
 id = "flutter-fix-layout-issues"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-fix-layout-issues"
 platforms = ["all"]
 enabled = true
@@ -1157,7 +1242,7 @@ checksum = "e82c82b4245ef502bd93bc543d4f5968f4ee8043fa7556ffebcb34f30651fc9b"
 [[source]]
 id = "flutter-implement-json-serialization"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-implement-json-serialization"
 platforms = ["all"]
 enabled = true
@@ -1166,29 +1251,29 @@ checksum = "05a4478e0a3d119f26ae6e6983da3d5c2ea134763aeff59a06cef346bef391b1"
 [[source]]
 id = "flutter-setup-declarative-routing"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-setup-declarative-routing"
 platforms = ["all"]
 enabled = true
-checksum = "3a52fc5663cf37d68b6e096ef3e59f5056a01e9151b64cdf0728672a13398953"
+checksum = "4cfa5e9d0677f72dacc4dd3e01c50a27077604283a956f86363c2768e876e426"
 
 [[source]]
 id = "flutter-setup-localization"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-setup-localization"
 platforms = ["all"]
 enabled = true
-checksum = "dda4ef8b74976a3e51faa43d7ad00f03eab64d6d5ed0ef89cf4184a04196da17"
+checksum = "40e11fe17ce631b8c97d5314ef0dc722fbdbdf79996d94a3ae0988200d8e7f46"
 
 [[source]]
 id = "flutter-use-http-package"
 repository = "https://github.com/flutter/agent-plugins"
-commit = "b7d5a0be4195b82fe073620fb52f594b0809eacf"
+commit = "4525385100af3536abbe04230bcf2fea265ae56d"
 path = "skills/flutter-use-http-package"
 platforms = ["all"]
 enabled = true
-checksum = "439fec047f07e9ec7cd387bf506801bb11b2b9037e5d2c5c03602360532980c4"
+checksum = "f80ab05690ab321d49b9fd1299e2f0dc58947140e0cd3eaec5b0be81ced7d4ca"
 
 # -----------------------------------------------------------------------------
 # Repository zone: browser-use video-use (MIT)
