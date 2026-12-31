@@ -13,6 +13,12 @@ use serde::Deserialize;
 use crate::constants::{Platform, EXTERNAL_SKILLS_CACHE_DIR, EXTERNAL_SKILLS_MANIFEST};
 use crate::embedded::static_dir;
 
+/// Largest single file accepted from an external skill, whether downloaded or
+/// read back from an installed copy. Both paths share it so that a file which
+/// installs also survives the offline fallback. The Shopify skills set the
+/// floor: each bundles a `scripts/validate.js` of about 10.7 MB.
+const MAX_SKILL_FILE_BYTES: usize = 16 * 1024 * 1024;
+
 #[derive(Debug, Deserialize)]
 struct ExternalSkillsManifest {
     #[serde(default)]
@@ -147,7 +153,6 @@ fn collect_installed_skill_files(
 ) -> Result<()> {
     const MAX_DEPTH: usize = 10;
     const MAX_FILES: usize = 100;
-    const MAX_FILE_SIZE_BYTES: u64 = 10 * 1024 * 1024;
 
     if depth > MAX_DEPTH {
         anyhow::bail!(
@@ -183,11 +188,11 @@ fn collect_installed_skill_files(
             continue;
         }
 
-        if metadata.len() > MAX_FILE_SIZE_BYTES {
+        if metadata.len() > MAX_SKILL_FILE_BYTES as u64 {
             anyhow::bail!(
                 "installed skill file {} exceeds maximum size of {} bytes",
                 path.display(),
-                MAX_FILE_SIZE_BYTES
+                MAX_SKILL_FILE_BYTES
             );
         }
 
@@ -329,7 +334,7 @@ fn validate_source(source: &ExternalSkillSource) -> Result<()> {
 /// # Errors
 ///
 /// Fails on a non-GitHub repository URL, any HTTP or JSON failure, a tree
-/// deeper than 10 levels or larger than 100 files, a file over 10 MiB, an
+/// deeper than 10 levels or larger than 100 files, a file over 16 MiB, an
 /// unsafe relative path, a missing top-level `SKILL.md`, or a `SKILL.md`
 /// checksum mismatch.
 fn fetch_from_github(source: &ExternalSkillSource) -> Result<Vec<(PathBuf, Vec<u8>)>> {
@@ -386,7 +391,7 @@ fn fetch_from_github(source: &ExternalSkillSource) -> Result<Vec<(PathBuf, Vec<u
 ///
 /// # Errors
 ///
-/// Fails past 10 levels, 100 files or a 10 MiB file, on any HTTP or JSON
+/// Fails past 10 levels, 100 files or a 16 MiB file, on any HTTP or JSON
 /// failure, or on a relative path that escapes the source directory.
 fn fetch_directory_recursively(
     client: &Client,
@@ -399,7 +404,6 @@ fn fetch_directory_recursively(
 ) -> Result<()> {
     const MAX_DEPTH: usize = 10;
     const MAX_FILES: usize = 100;
-    const MAX_FILE_SIZE_BYTES: usize = 10 * 1024 * 1024;
 
     // SECURITY: Prevent resource exhaustion via deep/wide directory trees
     if depth > MAX_DEPTH {
@@ -479,12 +483,12 @@ fn fetch_directory_recursively(
                     .bytes()
                     .with_context(|| format!("failed reading bytes for {}", entry.path))?
                     .to_vec();
-                if bytes.len() > MAX_FILE_SIZE_BYTES {
+                if bytes.len() > MAX_SKILL_FILE_BYTES {
                     anyhow::bail!(
                         "source '{}' file {} exceeds maximum size of {} bytes",
                         source.id,
                         entry.path,
-                        MAX_FILE_SIZE_BYTES
+                        MAX_SKILL_FILE_BYTES
                     );
                 }
 
@@ -883,6 +887,27 @@ mod tests {
         assert!(files
             .iter()
             .all(|(path, _)| !is_excluded_root_entry(&path.to_string_lossy())));
+    }
+
+    #[test]
+    fn installed_fallback_enforces_file_size_limit() {
+        let home = tempdir().expect("tempdir should be created");
+        let root = home.path().join("skill");
+        fs::create_dir_all(&root).expect("skill dir should be created");
+        let bundle = fs::File::create(root.join("validate.js")).expect("file should be created");
+
+        bundle
+            .set_len(MAX_SKILL_FILE_BYTES as u64)
+            .expect("file should be sized");
+        let mut files = Vec::new();
+        collect_installed_skill_files(&root, &root, &mut files, 0)
+            .expect("a file at the limit should be accepted");
+        assert_eq!(files.len(), 1);
+
+        bundle
+            .set_len(MAX_SKILL_FILE_BYTES as u64 + 1)
+            .expect("file should be resized");
+        assert!(collect_installed_skill_files(&root, &root, &mut Vec::new(), 0).is_err());
     }
 
     #[test]
