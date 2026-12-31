@@ -83,7 +83,12 @@ Each takes one input object and returns `{ data, ... }`. Throw on failure.
 - **Always carry the external id forward.** A method that returns `data` without it leaves the next
   call with nothing to act on.
 - **Input `data` combines client input with stored data.** Take amount, currency and customer from
-  `amount`, `currency_code` and `context`, which the client does not supply directly.
+  `amount`, `currency_code` and `context`, which the client does not supply directly. In
+  `initiatePayment`, never reuse a client-supplied gateway id or spread `input.data` into the gateway
+  request or the returned `data`; allowlist fields. Before returning `authorized` or `captured`,
+  check that the gateway object's amount, currency and `session_id` metadata match this session.
+  When a method's input lacks those values, compare against ones that `initiatePayment` and
+  `updatePayment` saved in the returned `data`.
 
 ### Amounts
 
