@@ -152,6 +152,19 @@ ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+## Medusa agent skills
+
+Source: <https://github.com/medusajs/medusa-agent-skills>, commit
+`e56ec9fdccfe1431f1a8625d80ba19b6ad5739c0`.
+
+`building-with-medusa`, `building-admin-dashboard-customizations`, `building-storefronts`
+and `storefront-best-practices` are declared in `static/external-skills.toml` and fetched
+from upstream at install time. The upstream repository publishes no license file, so its
+text is not copied, adapted or redistributed here.
+
+`medusa-testing`, `medusa-providers` and `medusa-deploy-upgrade` are original to this
+repository, written from Medusa's public documentation and source. Each lists its sources.
+
 ## Personal finance pack — Investidor Sardinha, AUVP, Mestres do Capitalismo
 
 Skills: `financas-diagnostico-familiar`, `orcamento-familiar`, `reserva-emergencia`,

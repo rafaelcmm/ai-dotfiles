@@ -18,6 +18,7 @@ This file extends shared contract from `AGENTS.md`.
 - For paid traffic, analytics, feed, or SEO prompts, load `growth-platform-skills` rule and consult matching growth skills first.
 - For Dart or Flutter prompts, load `flutter-skills` rule and consult matching `dart-*` and `flutter-*` skills first.
 - For trading-card-game data prompts, load `tcg-data-skills` rule and consult `tcg-card-data-sources` before writing any fetch code.
+- For Medusa or MedusaJS prompts, load `medusa-skills` rule and consult matching Medusa skills first.
 - For personal or family finance prompts, load `personal-finance-skills` rule and consult `regras-financeiras-vigentes-br` before stating any tax rate or legal limit.
 - Before any change to a live external account, load `live-account-mutations` rule and satisfy its idempotency, blast-radius, reversibility, and attribution gates.
 - Before any action that publishes, sends, or submits under the user's identity, load `acting-in-the-users-name` rule and satisfy its identity, authorization, irreversibility, and audience gates.

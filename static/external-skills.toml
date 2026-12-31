@@ -1295,3 +1295,47 @@ path = "."
 platforms = ["all"]
 enabled = true
 checksum = "d3bbeb19bc0e81e197d74806fba15e0a5f5694a0cdf33f0a2348bffe8472a27b"
+
+# -----------------------------------------------------------------------------
+# Repository zone: Medusa agent skills
+# Repo: https://github.com/medusajs/medusa-agent-skills
+# -----------------------------------------------------------------------------
+# Official Medusa v2 skills. They refer to one another by name, so the ids match
+# upstream and the sources are pinned together. Testing, providers and self-hosted
+# deployment are covered by the medusa-* skills under __shared__/skills.
+
+[[source]]
+id = "building-with-medusa"
+repository = "https://github.com/medusajs/medusa-agent-skills"
+commit = "e56ec9fdccfe1431f1a8625d80ba19b6ad5739c0"
+path = "plugins/medusa-dev/skills/building-with-medusa"
+platforms = ["all"]
+enabled = true
+checksum = "47e63432fe6228f4b41845a5c3b64e1bffb3c5f36703671c10012a90fbdd588e"
+
+[[source]]
+id = "building-admin-dashboard-customizations"
+repository = "https://github.com/medusajs/medusa-agent-skills"
+commit = "e56ec9fdccfe1431f1a8625d80ba19b6ad5739c0"
+path = "plugins/medusa-dev/skills/building-admin-dashboard-customizations"
+platforms = ["all"]
+enabled = true
+checksum = "366c8469e4c85add6ff816601837fd3e7f2d8b1618796bc594e0c21218e9f3e2"
+
+[[source]]
+id = "building-storefronts"
+repository = "https://github.com/medusajs/medusa-agent-skills"
+commit = "e56ec9fdccfe1431f1a8625d80ba19b6ad5739c0"
+path = "plugins/medusa-dev/skills/building-storefronts"
+platforms = ["all"]
+enabled = true
+checksum = "e31485dfbf8135546d63d77c5993d03a55a22d783075cd769ee93adf1747e6fb"
+
+[[source]]
+id = "storefront-best-practices"
+repository = "https://github.com/medusajs/medusa-agent-skills"
+commit = "e56ec9fdccfe1431f1a8625d80ba19b6ad5739c0"
+path = "plugins/ecommerce-storefront/skills/storefront-best-practices"
+platforms = ["all"]
+enabled = true
+checksum = "2c2de933a28d572f0119c271caa47a4204641cd6daaf1e8de17561db3df46345"
