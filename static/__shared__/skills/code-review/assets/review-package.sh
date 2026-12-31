@@ -62,7 +62,7 @@ fi
   echo "# Review package: ${base}..${head}"
   echo
   echo "## Commits"
-  git log --oneline "${base}..${head}"
+  git log --format=medium "${base}..${head}"
   echo
   echo "## Files changed"
   git diff --stat "${base}..${head}"

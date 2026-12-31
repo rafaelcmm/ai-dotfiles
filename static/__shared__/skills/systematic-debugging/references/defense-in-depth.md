@@ -103,8 +103,10 @@ async function gitInit(directory: string) {
   if (process.env.NODE_ENV === 'test') {
     const normalized = normalize(resolve(directory));
     const tmpDir = normalize(resolve(tmpdir()));
+    // Compare against the path plus separator: a bare prefix match accepts /tmp-backup.
+    const prefix = tmpDir.endsWith(sep) ? tmpDir : tmpDir + sep;
 
-    if (!normalized.startsWith(tmpDir)) {
+    if (normalized !== tmpDir && !normalized.startsWith(prefix)) {
       throw new Error(`Refusing git init outside temp dir during tests: ${directory}`);
     }
   }

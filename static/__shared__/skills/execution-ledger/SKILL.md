@@ -60,8 +60,13 @@ outlived both. A per-plan directory plus a plan line in the file makes a foreign
 inert — nothing points at it, and anything that reads it can tell.
 
 `git clean -fdx` destroys the whole workspace, because it is git-ignored scratch by
-design. If that happens, recover from `git log` — the commits the ledger named are still
-there. Do not run `git clean -fdx` to tidy up mid-run.
+design. So does `git worktree remove`: git does not count ignored files as a reason to
+refuse, and `git status` does not list them. Run neither while a ledger is live; before
+removing a worktree, check it for the workspace and ask the user what happens to it.
+
+If the workspace is lost, recover the completed units from `git log` — the commits the
+ledger named are still there. Rulings and deferred minors are not in git: they are gone.
+Say so in the final message.
 
 ## One append-only line per completed unit
 
@@ -116,6 +121,9 @@ its cost-if-wrong. The list is exhaustive: if the ledger holds a ruling, the lis
 it. That list is the only place these decisions reach the user — **a ruling that dies
 with the workspace was a decision made in secret.**
 
+Collect every `minor (deferred)` line the same way, under "Deferred minors". That list is
+exhaustive too: a finding deferred into a file nobody opens was discarded.
+
 Keep the ledger until the user says the work is finished. It is their record, not your
 scratch; deleting it is their call, not a cleanup step.
 
@@ -123,7 +131,11 @@ scratch; deleting it is their call, not a cleanup step.
 
 A ruling is for what you can decide. These four you do not decide:
 
-1. An **irreversible or destructive** operation.
+1. An **irreversible or destructive** operation. Deleting a file that was never committed
+   is one, by any route: `rm`, `git clean`, `git stash`, `git restore`,
+   `git worktree remove --force`. It exists in no branch and no history. "Clean up" does
+   not cover it; only the user's answer about those specific files does. No answer means
+   keep them, and the file list goes in the final message.
 2. A **security-sensitive** action.
 3. A **side effect outside this worktree** that norms say you ask about first — a merge, a
    push to a shared branch, a publish, anything another person will read and attribute to

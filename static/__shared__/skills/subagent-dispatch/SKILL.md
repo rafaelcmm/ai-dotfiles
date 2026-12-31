@@ -59,6 +59,9 @@ Write the worker's requirements to a file and put the **path** in the dispatch. 
 values — numbers, magic strings, signatures, test cases, expected output — live only in
 that file, so there is one copy and no paraphrase.
 
+Open the brief with the plan's Global Constraints, copied verbatim. They bind every task
+and sit outside every task's section, so a brief cut from one section drops them.
+
 The dispatch itself carries, and carries nothing else:
 
 1. One line on where this work fits.
@@ -165,7 +168,8 @@ that reading happened.
 1. **Read each summary.** You cannot integrate what you did not read.
 2. **Check for overlapping edits.** Two workers that touched one file is a conflict even
    when git merged it cleanly.
-3. **Run the full suite**, not the per-worker tests they each already ran.
+3. **Run the full suite**, not the per-worker tests they each already ran, plus every
+   check the plan lists after its last task. No brief contained those.
 4. **Spot-check the diffs.** Agents make *systematic* errors — the same wrong idea applied
    uniformly, which no individual test catches.
 
