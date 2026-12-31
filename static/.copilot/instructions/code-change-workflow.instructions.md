@@ -96,6 +96,7 @@ This is a router, not an exemption. Absolute ceremony wording measured worse tha
 
 - Use conventional commits.
 - Use conventional branch naming.
+- Never commit on the default branch unless the user has said to work there. Create a local branch first; that needs no permission. "Implement it" asks for the work, not for its location. That approval lasts for the session it was given in, and a requested release through the repo's own release script counts as approval for that release.
 - Delegate to specialist agents for domain-specific work.
 
 ## Specialist evaluation requirements

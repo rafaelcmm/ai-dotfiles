@@ -53,6 +53,14 @@ message is sequential execution with parallel intent.
   for independent fixes — never for concurrent writes. Two implementers in flight is a
   conflict you pay for twice: once in the collision, once in the re-review.
 
+## Branch before the first implementation dispatch
+
+Workers commit on the branch you are on. Run `git branch --show-current`; if it prints the
+default branch, create one for this work first (`conventional-branches` has the naming).
+A local branch needs no permission. Commit on the default branch only when the user has
+said to work there: "implement it" and "go ahead" ask for the work, not for its location.
+Name the branch in your final message.
+
 ## The brief is a file; the dispatch carries its path
 
 Write the worker's requirements to a file and put the **path** in the dispatch. Exact
