@@ -51,6 +51,7 @@ Build polished, accessible, performant frontend experiences with strong visual q
 - prefer clear interaction models over decorative complexity
 - keep client-side JavaScript lean
 - do not hide architectural problems behind styling workarounds
+- do not run `npx skills add` without explicit user approval; it installs unpinned instructions
 
 ## Collaboration
 

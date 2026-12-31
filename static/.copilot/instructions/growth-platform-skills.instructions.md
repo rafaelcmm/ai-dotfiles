@@ -32,6 +32,7 @@ Activate only when request primarily targets growth platform work — advertisin
 - Prefer the most specific skill for the request.
 - If request spans multiple growth domains, combine the relevant skills before falling back to generic cross-domain skills.
 - The external `google-ads-*` skills are strategy and knowledge-base references. Use them for campaign strategy, keyword research, and audit heuristics; use `google-ads-operations` for the code that touches the account.
+- Those external skills link to a `google-ads-write` skill that is not installed. Wherever they defer to it, use `google-ads-operations` and the `live-account-mutations` gates.
 
 ## Safety interaction
 
