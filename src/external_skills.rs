@@ -16,7 +16,7 @@ use crate::embedded::static_dir;
 /// Largest single file accepted from an external skill, whether downloaded or
 /// read back from an installed copy. Both paths share it so that a file which
 /// installs also survives the offline fallback. The Shopify skills set the
-/// floor: each bundles a `scripts/validate.js` of about 10.7 MB.
+/// floor: the largest bundles a `scripts/validate.js` of about 10.7 MB.
 const MAX_SKILL_FILE_BYTES: usize = 16 * 1024 * 1024;
 
 #[derive(Debug, Deserialize)]

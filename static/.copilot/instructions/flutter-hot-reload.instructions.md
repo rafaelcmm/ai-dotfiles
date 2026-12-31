@@ -31,4 +31,4 @@ Find running app instances with the Dart MCP server's discovery tools (`dtd`, `l
 
 ## Attribution
 
-Adapted from `rules/flutter-hot-reload.md` in <https://github.com/flutter/agent-plugins> at commit `b7d5a0be4195b82fe073620fb52f594b0809eacf`. Copyright 2026 The Flutter Authors. All rights reserved. Distributed under the BSD-3-Clause license; the full notice and disclaimer are recorded in `~/.claude/skills/NOTICE.md`, installed from `static/__shared__/skills/NOTICE.md` in this repository.
+Adapted from `rules/flutter-hot-reload.md` in <https://github.com/flutter/agent-plugins> at commit `4525385100af3536abbe04230bcf2fea265ae56d`. Copyright 2026 The Flutter Authors. All rights reserved. Distributed under the BSD-3-Clause license; the full notice and disclaimer are recorded in `~/.claude/skills/NOTICE.md`, installed from `static/__shared__/skills/NOTICE.md` in this repository.

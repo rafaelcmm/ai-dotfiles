@@ -6,7 +6,7 @@
 # - checksum: Optional SHA256 of SKILL.md for integrity verification
 # - path: Validated against directory traversal attacks; "." selects the
 #   repository root, and an empty or slash-only path is rejected
-# - Files limited to 100 per source, max depth 10 directories
+# - Files limited to 100 per source, 16 MiB each, max depth 10 directories
 # - Network timeouts: 10s connect, 30s total per request
 
 # -----------------------------------------------------------------------------

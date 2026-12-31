@@ -309,7 +309,7 @@ without the conversation. Optimize for that, not for nits.
 - `references/frontend.md` — frontend review (load only if frontend code changed).
 - `references/ai-generated-code.md` — AI-generated code smells.
 - `assets/report-template.md` — the output report template to fill in.
-- `assets/review-package.sh` — `bash assets/review-package.sh BASE HEAD` writes the commit list,
+- `assets/review-package.sh` — `bash assets/review-package.sh BASE HEAD` writes the commit log with full messages,
   `--stat` and `git diff -U10` to a file the reviewer reads in one call.
 
 ## Attribution

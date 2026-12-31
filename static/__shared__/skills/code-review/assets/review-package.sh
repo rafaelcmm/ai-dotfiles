@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Write a review package — commit list, stat summary, and the net diff with
+# Write a review package — commit log with full messages, stat summary, and the net diff with
 # wide context — to a file outside the repository, so the reviewer reads the
 # whole change in one Read call and the diff never enters the coordinator's
 # context window.

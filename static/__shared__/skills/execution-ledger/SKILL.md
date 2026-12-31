@@ -132,8 +132,9 @@ scratch; deleting it is their call, not a cleanup step.
 A ruling is for what you can decide. These four you do not decide:
 
 1. An **irreversible or destructive** operation. Deleting a file that was never committed
-   is one, by any route: `rm`, `git clean`, `git stash`, `git restore`,
-   `git worktree remove --force`. It exists in no branch and no history. "Clean up" does
+   is one, by any route: `rm`, `git clean`, `git stash -u` followed by a drop,
+   `git worktree remove` (with or without `--force`). It exists in no branch and no
+   history. `git restore` over uncommitted edits is the same loss. "Clean up" does
    not cover it; only the user's answer about those specific files does. No answer means
    keep them, and the file list goes in the final message.
 2. A **security-sensitive** action.

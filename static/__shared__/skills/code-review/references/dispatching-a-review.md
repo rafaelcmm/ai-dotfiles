@@ -20,7 +20,7 @@ come back.
   platform requirements), and the review mode. Session history puts the reviewer on your thought
   process instead of the work product.
 - **Build the package outside your context.** `bash assets/review-package.sh BASE HEAD` writes
-  the commit list, `--stat` and `git diff -U10` to a file and prints the path; hand over the
+  the commit log with full messages, `--stat` and `git diff -U10` to a file and prints the path; hand over the
   path. The reviewer reads the change in one call and the diff never enters your context. The
   wide `-U10` context is the point — it lets the reviewer judge hunks without opening files,
   which is what makes the diff-scope budget survivable.
